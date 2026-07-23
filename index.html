@@ -1,326 +1,597 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>腾讯云 Hermes Agent 新手教程</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0f1117;--surface:#1a1d27;--surface2:#242836;--border:#2e3347;--text:#e2e4ea;--muted:#8b8fa3;--accent:#6366f1;--accent2:#818cf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#a855f7}
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
-    a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-    code{background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:0.88em;color:var(--green)}
-    pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.6;margin:12px 0}
-    pre code{background:none;padding:0;color:var(--text)}
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,17,23,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 32px}
-    nav .inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
-    nav .logo{font-weight:700;font-size:15px}
-    nav .badge{background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}
-    .hero{padding:120px 32px 60px;max-width:800px;margin:0 auto;text-align:center}
-    .hero .tag{color:var(--accent2);font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
-    .hero h1{font-size:42px;font-weight:700;margin:12px 0;line-height:1.2}
-    .hero h1 strong{color:var(--accent2)}
-    .hero p{color:var(--muted);font-size:17px;max-width:600px;margin:12px auto 24px}
-    .hero .meta{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
-    .container{max-width:800px;margin:0 auto;padding:0 32px 80px}
-    h2{font-size:26px;font-weight:700;margin:56px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-    h3{font-size:18px;font-weight:600;margin:28px 0 12px;color:var(--accent2)}
-    h4{font-size:15px;font-weight:600;margin:20px 0 10px}
-    p{margin:10px 0;color:#c4c8d4}
-    ul,ol{margin:10px 0 10px 24px;color:#c4c8d4}
-    li{margin:6px 0}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:16px 0}
-    .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
-    @media(max-width:640px){.card-grid{grid-template-columns:1fr}}
-    .card h4{margin-top:0;color:var(--text)}
-    .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-bottom:8px}
-    .tag-cmd{background:rgba(99,102,241,0.15);color:var(--accent2)}
-    .tag-file{background:rgba(34,197,94,0.15);color:var(--green)}
-    .tag-tip{background:rgba(245,158,11,0.15);color:var(--amber)}
-    .tag-danger{background:rgba(239,68,68,0.15);color:var(--red)}
-    .cmd-row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
-    .callout{border-left:3px solid var(--accent);padding:12px 16px;margin:16px 0;background:var(--surface);border-radius:0 8px 8px 0}
-    .callout.tip{border-color:var(--amber)}
-    .callout.danger{border-color:var(--red)}
-    .arch-diagram{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;margin:24px 0;text-align:center}
-    .arch-diagram .agent-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:24px}
-    .arch-diagram .agent-box{background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:16px 24px;min-width:160px;text-align:center}
-    .arch-diagram .agent-box.main{border-color:var(--accent)}
-    .arch-diagram .agent-box.research{border-color:var(--green)}
-    .arch-diagram .agent-box.qa{border-color:var(--amber)}
-    .arch-diagram .agent-box .role{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
-    .arch-diagram .agent-box .name{font-size:16px;font-weight:700;margin:6px 0}
-    .arch-diagram .agent-box .desc{font-size:12px;color:var(--muted)}
-    .arch-diagram .user-box{background:var(--surface2);border:2px solid var(--purple);border-radius:10px;padding:12px 24px;display:inline-block;font-weight:600}
-    .footer{text-align:center;padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:60px}
-    .step{display:flex;gap:16px;margin:20px 0}
-    .step-num{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;flex-shrink:0;margin-top:2px}
-    .step-content{flex:1}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腾讯云 Hermes Agent 新手教程</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem; }
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; }
+  .badge-row { margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .badge.live { border-color: var(--green); color: var(--green); }
+
+  h2 {
+    color: var(--accent);
+    font-size: 1.3rem;
+    margin: 2.5rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  h3 { color: var(--text); font-size: 1.05rem; margin: 1.2rem 0 0.5rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin: 1rem 0;
+  }
+  .card h3 { margin-top: 0; color: var(--accent); }
+
+  .arch-diagram {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .arch-diagram .you { color: var(--green); }
+  .arch-diagram .cmd { color: var(--accent); }
+  .arch-diagram .res { color: var(--yellow); }
+  .arch-diagram .qa { color: var(--purple); }
+  .arch-diagram .share { color: var(--red); }
+
+  .cmd {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--green);
+    overflow-x: auto;
+    margin: 0.5rem 0;
+  }
+  .cmd .comment { color: var(--muted); }
+  .cmd .highlight { color: var(--yellow); }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .status-card .emoji { font-size: 2rem; margin-bottom: 0.3rem; }
+  .status-card .name { font-weight: bold; margin-bottom: 0.3rem; }
+  .status-card .role { font-size: 0.8rem; color: var(--muted); }
+  .status-card .status { font-size: 0.78rem; margin-top: 0.5rem; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+  .status-card .status.running { background: #0d2b1a; color: var(--green); border: 1px solid var(--green); }
+  .status-card .status.stopped { background: #2b0d0d; color: var(--red); border: 1px solid var(--red); }
+
+  .flow {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+  }
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .flow-step:last-child { border-bottom: none; }
+  .flow-num {
+    background: var(--accent);
+    color: var(--bg);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .flow-text { flex: 1; }
+  .flow-text strong { color: var(--text); }
+  .flow-text span { color: var(--muted); font-size: 0.85rem; }
+
+  .alert {
+    background: #1c1c0a;
+    border-left: 3px solid var(--yellow);
+    padding: 0.8rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  .alert strong { color: var(--yellow); }
+
+  .tip {
+    background: #0a1f0a;
+    border-left: 3px solid var(--green);
+    padding: 0.8rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  .tip strong { color: var(--green); }
+
+  .warn {
+    background: #1f0a0a;
+    border-left: 3px solid var(--red);
+    padding: 0.8rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  .warn strong { color: var(--red); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  th { background: var(--surface); color: var(--accent); }
+  tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  code { background: #000; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--green); }
+
+  .three-agents {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+  .agent-row {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  .agent-row:last-child { border-bottom: none; }
+  .agent-icon { font-size: 1.8rem; width: 40px; text-align: center; }
+  .agent-info { flex: 1; }
+  .agent-info .name { font-weight: bold; font-size: 1rem; }
+  .agent-info .role { color: var(--muted); font-size: 0.82rem; }
+  .agent-info .desc { color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
+  .agent-dots { display: flex; gap: 4px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--yellow); }
+  .dot.purple { background: var(--purple); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    .status-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.5rem; }
+  }
+</style>
 </head>
 <body>
-<nav>
-  <div class="inner">
-    <span class="logo">🤖 Hermes Agent 教程</span>
-    <span class="badge">腾讯云新手版</span>
-  </div>
-</nav>
-
-<div class="hero">
-  <div class="tag">HERMES AGENT TUTORIAL</div>
-  <h1>腾讯云装 <strong>Hermes Agent</strong></h1>
-  <p>从零开始，在腾讯云服务器上搭建、配置、多Agent协作的完整指南</p>
-  <div class="meta">
-    <span>📅 2026-07-21</span>
-    <span>🤖 Hermes v2.1</span>
-    <span>☁️ 腾讯云 CentOS</span>
-  </div>
-</div>
-
 <div class="container">
 
-<h2>一、什么是 Hermes Agent？</h2>
-<p>Hermes 是 Nous Research 开源的 AI Agent 框架，和 Claude Code、OpenClaw 同类。能干什么：</p>
-<ul>
-  <li>📁 <strong>自动化代码</strong> — 读写文件、跑终端命令、Git 操作</li>
-  <li>🌐 <strong>网络搜索</strong> — 查资料、爬数据、读网页</li>
-  <li>⏰ <strong>定时任务</strong> — 设置 cron 定时自动跑</li>
-  <li>💬 <strong>接聊天平台</strong> — 接入飞书/Telegram/微信等</li>
-  <li>🧠 <strong>多Agent协作</strong> — 派生出子Agent分担任务</li>
-</ul>
+<header>
+  <h1>🐧 腾讯云 Hermes Agent 新手教程</h1>
+  <p class="subtitle">在腾讯云服务器上搭建多 Agent 协作系统</p>
+  <div class="badge-row">
+    <span class="badge">Ubuntu 24.04</span>
+    <span class="badge">Hermes v0.15.1</span>
+    <span class="badge">MiniMax-M2.7</span>
+    <span class="badge">3 Agents</span>
+    <span class="badge live">● 运行中</span>
+  </div>
+</header>
 
-<h2>二、连接腾讯云服务器</h2>
-<p>用 SSH 连接你的腾讯云服务器：</p>
-<pre><code>ssh root@你的服务器IP
-# 或普通用户
-ssh ubuntu@你的服务器IP</code></pre>
+<h2 id="what">📌 这套系统是什么？</h2>
 
-<div class="callout tip">
-  <strong>💡 提示：</strong>腾讯云安全组需要在控制台开放 <code>22</code> 端口（SSH）才能连接。
+<div class="card">
+  <h3>🤖 单 Agent → 多 Agent 协作</h3>
+  <p>你在和 <strong>我（Wei's AI）</strong> 聊天的这个会话，是跑在腾讯云上的 Hermes Agent。</p>
+  <p style="margin-top: 0.8rem;">今天我们要升级成 <strong>三个 Agent 协作团队</strong>：</p>
 </div>
 
-<h2>三、一键安装 Hermes</h2>
-<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
-<p>安装器会自动检测环境、安装依赖、配置 PATH。安装完成后：</p>
-<pre><code>hermes doctor   # 检查环境是否就绪
-hermes --version  # 确认版本</code></pre>
-
-<h2>四、配置 API Key（最重要的一步）</h2>
-<p>Hermes 支持 20+ 模型供应商，新手推荐用 <strong>MiniMax</strong>（国内直连）或 <strong>OpenRouter</strong>：</p>
-<pre><code># 交互式配置（推荐新手）
-hermes setup
-
-# 或直接编辑配置
-hermes config edit</code></pre>
-<p>在配置文件中填入你的 API Key：</p>
-<pre><code># ~/.hermes/.env
-MINIMAX_API_KEY=your_key_here
-# 或
-OPENROUTER_API_KEY=your_key_here</code></pre>
-
-<div class="callout">
-  <strong>⚠️ 安全注意：</strong>API Key 写入 <code>~/.hermes/.env</code>，不要提交到 Git。Hermes 默认会扫描并遮蔽工具输出中的 Key。
-</div>
-
-<h2>五、启动方式</h2>
-
-<div class="card-grid">
-  <div class="card">
-    <h4>🖥️ 命令行交互</h4>
-    <pre><code>hermes</code></pre>
-    <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">直接在服务器终端对话，适合开发调试</p>
-  </div>
-  <div class="card">
-    <h4>💬 接入飞书</h4>
-    <pre><code>hermes gateway setup
-hermes gateway run</code></pre>
-    <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">配置飞书 Bot，通过飞书消息控制服务器</p>
-  </div>
-  <div class="card">
-    <h4>⚡ 单次查询</h4>
-    <pre><code>hermes chat -q "查一下内存使用"</code></pre>
-    <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">不进入交互模式，直接执行一个任务并退出</p>
-  </div>
-  <div class="card">
-    <h4>⏰ 后台服务</h4>
-    <pre><code>hermes gateway install
-hermes gateway start</code></pre>
-    <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">注册系统服务，服务器重启后自动运行</p>
-  </div>
-</div>
-
-<h2>六、常用命令速查</h2>
-<pre><code>hermes tools list          # 查看所有可用工具
-hermes tools enable web    # 开启网络搜索
-hermes skills list         # 查看已安装技能
-hermes sessions list       # 查看历史会话
-hermes cron list           # 查看定时任务
-hermes profile list        # 查看多配置
-hermes config check        # 检查配置完整性</code></pre>
-
-<h2>七、多 Agent 协作：三Agent分工体系</h2>
-<p>这是 Hermes 最强大的能力之一。用 <code>delegate_task</code> 在主 Agent 里派生出多个子 Agent，分别负责不同任务，互相监督辅助：</p>
-
-<div class="arch-diagram">
-  <div class="user-box">👤 你（发出指令）</div>
-  <div style="margin:16px 0;color:var(--muted)">↓</div>
+<div class="three-agents">
   <div class="agent-row">
-    <div class="agent-box main">
-      <div class="role">主 Agent</div>
-      <div class="name">🧙 指挥官</div>
-      <div class="desc">理解任务、分解、派发<br>监督子Agent、汇总结果</div>
+    <div class="agent-icon">🧙</div>
+    <div class="agent-info">
+      <div class="name">Commander 指挥官</div>
+      <div class="role">任务规划 · 分配 · 汇总</div>
+      <div class="desc">接收你的需求，拆解步骤，分配给 Researcher 和 QA，最终给你汇报结果</div>
     </div>
+    <div class="agent-dots"><div class="dot green"></div></div>
   </div>
-  <div style="margin:12px 0;color:var(--muted)">↓ 派发子任务</div>
   <div class="agent-row">
-    <div class="agent-box research">
-      <div class="role">子Agent-A</div>
-      <div class="name">🔍 研究员</div>
-      <div class="desc">专注搜索、爬取<br>整理资料、查证事实</div>
+    <div class="agent-icon">🔍</div>
+    <div class="agent-info">
+      <div class="name">Researcher 研究员</div>
+      <div class="role">深度搜索 · 分析 · 报告</div>
+      <div class="desc">被 Commander 调度，做深度研究，输出结构化报告，标注可信度</div>
     </div>
-    <div style="display:flex;align-items:center;color:var(--muted);font-size:20px">↔</div>
-    <div class="agent-box qa">
-      <div class="role">子Agent-B</div>
-      <div class="name"> ✅ 质检员</div>
-      <div class="desc">复核研究员输出<br>检查逻辑漏洞、补充遗漏</div>
+    <div class="agent-dots"><div class="dot yellow"></div></div>
+  </div>
+  <div class="agent-row">
+    <div class="agent-icon">✅</div>
+    <div class="agent-info">
+      <div class="name">QA 审核员</div>
+      <div class="role">事实核查 · 逻辑检查 · 质量把关</div>
+      <div class="desc">核查 Researcher 的报告，指出错误和存疑点，给出评级</div>
+    </div>
+    <div class="agent-dots"><div class="dot purple"></div></div>
+  </div>
+</div>
+
+<h2 id="arch">🏗️ 系统架构</h2>
+
+<div class="arch-diagram"><span class="you">  你（飞书/终端）
+      │
+      ▼
+┌─────────────────┐
+│  Commander 🧙   │  ← 直接对话入口（主 Agent）
+│  任务规划 & 协调 │
+└────────┬────────┘
+         │ 分配任务
+         ▼
+  ┌──────────────┐    核查结果     ┌─────────┐
+  │ Researcher 🔍│ ───────────▶  │ QA ✅   │
+  │ 深度研究分析  │ ◀──────────── │ 质量审核 │
+  └──────┬───────┘   返工/质疑    └─────────┘
+         │ 研究报告
+         ▼
+  ┌──────────────┐
+  │ 共享工作目录  │
+  │ ~/.hermes/   │
+  │   shared/    │
+  │ tasks/       │  ← 任务队列
+  │ results/     │  ← 研究报告
+  │ alerts/      │  ← 质量警告
+  └──────────────┘
+         │
+         ▼
+  ┌─────────────────┐
+  │ 三方互相监督     │
+  │ 进程崩溃 → 自动重启 │
+  │ 5分钟cron保活    │
+  └─────────────────┘</div>
+
+<div class="alert">
+  <strong>⚠ 跨 Agent 通信方式：</strong>不是进程间直接发消息，而是通过共享文件目录读/写任务文件。
+  Commander 写任务 → Researcher 读任务 → 写结果 → QA 读结果 → 写审核报告 → Commander 读审核。
+</div>
+
+<h2 id="process">🔄 工作流程</h2>
+
+<div class="flow">
+  <div class="flow-step">
+    <div class="flow-num">1</div>
+    <div class="flow-text">
+      <strong>你 → Commander</strong>
+      <span>发送任务，例如："帮我研究香港大学2025年CS专业申请要求"</span>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">2</div>
+    <div class="flow-text">
+      <strong>Commander 拆解任务</strong>
+      <span>分析需求，拆成子任务，写入 ~/.hermes/shared/tasks/research-001.txt</span>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">3</div>
+    <div class="flow-text">
+      <strong>Researcher 接收任务</strong>
+      <span>扫描 tasks/ 目录，发现新任务，执行深度研究，写入 results/research-001.txt</span>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">4</div>
+    <div class="flow-text">
+      <strong>QA 审核研究报告</strong>
+      <span>扫描 tasks/ 目录，发现待审核，逐条核查事实，写入 results/qa-001.txt</span>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">5</div>
+    <div class="flow-text">
+      <strong>Commander 汇总结果</strong>
+      <span>读取 QA 报告，整理最终答案，通过飞书发给你</span>
     </div>
   </div>
 </div>
 
-<h3>7.1 为什么需要分工？</h3>
-<ul>
-  <li><strong>单Agent局限</strong>：一个Agent同时搜索+写作+检查，容易顾此失彼</li>
-  <li><strong>监督效应</strong>：知道有质检员盯着，研究员会更仔细</li>
-  <li><strong>并行加速</strong>：研究员和质检员可以同时工作</li>
-  <li><strong>质量提升</strong>：双重检查减少幻觉和错误</li>
-</ul>
+<h2 id="ssh">💻 第一步：登录腾讯云服务器</h2>
 
-<h3>7.2 三步创建子Agent</h3>
+<div class="card">
+  <h3>方式一：SSH 命令登录（推荐）</h3>
+  <div class="cmd">
+ssh ubuntu@你的服务器IP
+<span class="comment"># 例如：ssh ubuntu@123.45.67.89</span>
+  </div>
+  <p style="margin-top: 0.8rem; color: var(--muted); font-size: 0.85rem;">
+    需要先在腾讯云控制台安全组开放 22 端口。密码或密钥验证取决于创建服务器时的设置。
+  </p>
+</div>
 
-<div class="step">
-  <div class="step-num">1</div>
-  <div class="step-content">
-    <h4>在主Agent对话中描述任务分工</h4>
-    <p>告诉主Agent你的需求，并说明需要派生出哪些子Agent：</p>
-    <pre><code>请帮我研究"生物学竞赛备考方案"，需要：
-- 一个研究员负责查资料、整理信息
-- 一个质检员负责复核事实、挑错
-请用 delegate_task 派生子Agent协作完成。</code></pre>
+<div class="card">
+  <h3>方式二：腾讯云控制台一键登录</h3>
+  <p>腾讯云控制台 → 云服务器 CVM → 点击你的实例 → <strong>登录</strong></p>
+  <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem;">
+    无需开放端口，可直接用浏览器操作，适合新手。
+  </p>
+</div>
+
+<div class="tip">
+  <strong>💡 新手建议：</strong>先用「控制台一键登录」熟悉界面，熟悉后换 SSH 命令更高效。
+  两个终端可以同时开着，一个看日志，一个执行命令。
+</div>
+
+<h2 id="daemon">🔧 第三步：守护进程管理</h2>
+
+<div class="card">
+  <h3>查看三个 Agent 状态</h3>
+  <div class="cmd">ps aux | grep "hermes -p" | grep -v grep</div>
+  <p style="margin-top: 0.8rem; color: var(--muted); font-size: 0.85rem;">
+    有 6 条输出（每个 Agent 2 条：script 父进程 + hermes 子进程）= 运行正常。
+  </p>
+</div>
+
+<div class="card">
+  <h3>查看单个 Agent 日志</h3>
+  <div class="cmd">
+cat ~/.hermes/logs/<span class="highlight">commander</span>.out | tail -20
+<span class="comment"># 同理 researcher / qa</span>
   </div>
 </div>
 
-<div class="step">
-  <div class="step-num">2</div>
-  <div class="step-content">
-    <h4>主Agent用 delegate_task 派发任务</h4>
-    <pre><code># 研究员子Agent（后台运行）
-delegate_task(
-  goal="搜索Biology Challenge 2027备考资料，整理成结构化报告",
-  context="你是生物竞赛研究员，需要查权威来源，输出markdown格式",
-  toolsets=["web","terminal","file"]
-)
-
-# 质检员子Agent（并行）
-delegate_task(
-  goal="复核研究员的报告，指出3个以上逻辑漏洞或数据错误",
-  context="报告内容：[由主Agent注入研究员的输出]",
-  toolsets=["web","terminal","file"]
-)</code></pre>
+<div class="card">
+  <h3>手动重启单个 Agent</h3>
+  <div class="cmd">
+<span class="comment"># 杀掉旧进程</span>
+pkill -f "hermes -p commander chat"
+<span class="comment"># 重启</span>
+bash /home/ubuntu/hermes-daemon.sh
   </div>
 </div>
 
-<div class="step">
-  <div class="step-num">3</div>
-  <div class="step-content">
-    <h4>主Agent汇总子Agent结果，输出最终报告</h4>
-    <p>主Agent收到两个子Agent的报告后，进行交叉验证，生成最终输出。</p>
+<div class="card">
+  <h3>查看守护 cron 日志</h3>
+  <div class="cmd">
+cat ~/.hermes/logs/cron.log | tail -10
+  </div>
+  <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem;">
+    每 5 分钟自动触发一次。如果看到某行 Agent 连续重复启动，说明它在不断崩溃，需要查日志。
+  </p>
+</div>
+
+<h2 id="collaboration">🤝 第三步：多 Agent 协作实战</h2>
+
+<div class="card">
+  <h3>查看当前任务队列</h3>
+  <div class="cmd">ls -la ~/.hermes/shared/tasks/</div>
+  <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem;">
+    有 pending 任务说明 Commander 在调度，有 done 任务说明已处理完毕。
+  </p>
+</div>
+
+<div class="card">
+  <h3>查看共享工作目录</h3>
+  <div class="cmd">
+<span class="comment"># 任务目录（Commander 分发的任务）</span>
+ls ~/.hermes/shared/tasks/
+<span class="comment"># 研究结果（Researcher 产出）</span>
+ls ~/.hermes/shared/results/
+<span class="comment"># 质量警报（QA 发现严重问题会写这里）</span>
+ls ~/.hermes/shared/alerts/
   </div>
 </div>
 
-<h3>7.3 进阶：三Agent加一个执行者</h3>
-<p>更复杂的任务可以再加一个 <strong>执行者Agent</strong>：研究员查资料 → 质检员挑错 → 执行者写代码/生成文件：</p>
-<pre><code># 主Agent：分解任务 + 监督
-# 子Agent-研究员：查资料
-# 子Agent-质检员：复核逻辑
-# 子Agent-执行者：生成报告/写代码（工具集含 file, terminal）</code></pre>
-
-<h2>八、飞书接入配置</h2>
-<p>在腾讯云上配置飞书 Bot，实现手机消息控制服务器：</p>
-<pre><code># 1. 开启配置向导
-hermes gateway setup
-
-# 选择 feishu，按提示填写：
-# - App ID（飞书开放平台）
-# - App Secret
-# - Bot Name
-
-# 2. 启动网关
-hermes gateway run
-
-# 3. 注册后台服务（服务器重启后自动启动）
-sudo loginctl enable-linger $USER
-hermes gateway install
-hermes gateway start</code></pre>
-
-<div class="callout tip">
-  <strong>💡 腾讯云特殊注意：</strong>飞书 Bot 需要公网可访问的回调地址。腾讯云服务器需开放 80/443 端口，并在飞书开放平台配置公网 IP + 路径（如 <code>https://你的IP/feishu/webhook</code>）。内网服务器可用 GitHub Pages 中转。
+<div class="card">
+  <h3>手动模拟协作流程（测试用）</h3>
+  <div class="cmd">
+<span class="comment"># 1. Commander 分发一个研究任务</span>
+echo "[PENDING] 研究腾讯云服务器价格" > ~/.hermes/shared/tasks/research-test01.txt
+<span class="comment"># 2. 查看 Researcher 是否响应（等待几秒）</span>
+sleep 10 && cat ~/.hermes/shared/results/research-test01.txt 2>/dev/null
+<span class="comment"># 3. 查看 QA 是否审核</span>
+cat ~/.hermes/shared/results/qa-test01.txt 2>/dev/null
+  </div>
 </div>
 
-<h2>九、腾讯云安全组配置</h2>
-<p>在腾讯云控制台 → 安全组，添加以下规则：</p>
-<table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:14px">
-  <tr style="border-bottom:1px solid var(--border)"><th style="text-align:left;padding:8px 12px;color:var(--muted)">用途</th><th style="text-align:left;padding:8px 12px;color:var(--muted)">端口</th><th style="text-align:left;padding:8px 12px;color:var(--muted)">来源</th></tr>
-  <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px">SSH</td><td style="padding:8px 12px"><code>22</code></td><td style="padding:8px 12px">0.0.0.0/0</td></tr>
-  <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px">飞书回调</td><td style="padding:8px 12px"><code>443</code></td><td style="padding:8px 12px">飞书IP段</td></tr>
-  <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px">Web端口（可选）</td><td style="padding:8px 12px"><code>8080</code></td><td style="padding:8px 12px">0.0.0.0/0</td></tr>
+<h2 id="soyl">📝 第四步：给 Agent 定制角色（SOUL.md）</h2>
+
+<div class="card">
+  <h3>什么是 SOUL.md？</h3>
+  <p>每个 Agent 的「灵魂设定」，定义它的角色定位、行为规范、与其他 Agent 的协作协议。</p>
+  <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem;">
+    存放在 <code>~/.hermes/profiles/</code>{agent名}<code>/SOUL.md</code>
+  </p>
+</div>
+
+<div class="card">
+  <h3>修改后重启生效</h3>
+  <div class="cmd">
+<span class="comment"># 编辑 Commander 的角色</span>
+nano ~/.hermes/profiles/commander/SOUL.md
+<span class="comment"># 重启该 Agent</span>
+pkill -f "hermes -p commander chat"
+bash /home/ubuntu/hermes-daemon.sh
+  </div>
+</div>
+
+<div class="alert">
+  <strong>⚠ 注意：</strong>SOUL.md 修改后需要重启对应 Agent 才能生效。
+  三 Agent 共用飞书频道，它们会同时响应你的消息——这正是协作设计的意图。
+</div>
+
+<h2 id="problems">🩹 常见问题排查</h2>
+
+<table>
+  <tr><th>症状</th><th>排查命令</th><th>解决方案</th></tr>
+  <tr>
+    <td>Agent 不断重启</td>
+    <td><code>cat ~/.hermes/logs/commander.out | tail -20</code></td>
+    <td>查看日志最后20行，通常是配置问题或 API key 无效</td>
+  </tr>
+  <tr>
+    <td>进程找不到了</td>
+    <td><code>ps aux | grep hermes</code></td>
+    <td>等待 cron 5分钟内自动拉起，或手动 <code>bash ~/hermes-daemon.sh</code></td>
+  </tr>
+  <tr>
+    <td>API 调用报错</td>
+    <td><code>grep ERROR ~/.hermes/logs/agent.log | tail -10</code></td>
+    <td>检查 API key 是否有效、额度是否充足</td>
+  </tr>
+  <tr>
+    <td>SSH 连接断开后 Agent 挂了</td>
+    <td>—</td>
+    <td>正常。SSH 断开不影响已启动的进程（由 cron 守护）。重连后 <code>ps aux | grep hermes</code> 确认</td>
+  </tr>
+  <tr>
+    <td>cron 不工作</td>
+    <td><code>systemctl status cron</code></td>
+    <td>腾讯云精简镜像可能没装 cron：<code>sudo apt install cron</code></td>
+  </tr>
 </table>
 
-<h2>十、故障排查</h2>
+<h2 id="feishu">📱 第五步：飞书配置</h2>
 
 <div class="card">
-  <h4>❌ 工具提示"Tool not available"</h4>
-  <p style="font-size:14px">运行 <code>hermes tools list</code> 检查工具是否启用，需要新工具时 <code>hermes tools enable 工具名</code>，然后 <code>/reset</code> 新建会话。</p>
-</div>
-<div class="card">
-  <h4>❌ 模型报 403 / 401 错误</h4>
-  <p style="font-size:14px">检查 <code>~/.hermes/.env</code> 里 API Key 是否正确，或运行 <code>hermes auth list</code> 确认凭证有效。</p>
-</div>
-<div class="card">
-  <h4>❌ 飞书消息收不到</h4>
-  <p style="font-size:14px">检查 <code>hermes gateway status</code> 是否 running，确认腾讯云安全组已开放端口，飞书开放平台 Webhook 回调地址可公网访问。</p>
-</div>
-<div class="card">
-  <h4>❌ Gateway 后台不保存</h4>
-  <p style="font-size:14px">运行 <code>sudo loginctl enable-linger $USER</code> 启用 linger，然后用 <code>hermes gateway install</code> 注册服务。</p>
+  <h3>当前配置（已连通）</h3>
+  <p>Bot 名：<strong>Wei AI</strong>（飞书自建机器人）</p>
+  <p>连接方式：<strong>WebSocket 长连接</strong>（比 webhook 更实时）</p>
+  <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem;">
+    飞书机器人需要开通「允许普通成员使用」权限，并在机器人的「事件订阅」中配置事件。
+  </p>
 </div>
 
-<h2>十一、下一步建议</h2>
-<div class="card-grid">
-  <div class="card">
-    <h4>📖 深入学习</h4>
-    <p style="font-size:14px">官方文档：<a href="https://hermes-agent.nousresearch.com/docs/">hermes-agent.nousresearch.com/docs</a></p>
-  </div>
-  <div class="card">
-    <h4>🧠 安装技能</h4>
-    <pre><code style="font-size:12px">hermes skills install coding-agent-delegation
-hermes skills install research</code></pre>
-  </div>
-  <div class="card">
-    <h4>⏰ 设置定时任务</h4>
-    <pre><code style="font-size:12px">hermes cron create "every monday 9am"
-# 然后描述任务，Hermes 会自动调度</code></pre>
-  </div>
-  <div class="card">
-    <h4>👥 搭建三Agent团队</h4>
-    <p style="font-size:14px">参考本教程第七节，让研究员+质检员+执行者分工协作</p>
+<div class="card">
+  <h3>三个 Agent 共用一个飞书 Bot</h3>
+  <p>是的，三个 Agent 都在监听同一个飞书频道。它们通过共享文件协作，对外表现为一个 Bot。</p>
+  <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem;">
+    当前的 UX 设计是：它们都能看到你的消息，通过 SOUL.md 的角色设定决定谁响应、如何协作。
+    （这需要后续通过消息路由规则优化，让 Commander 优先响应）
+  </p>
+</div>
+
+<h2 id="update">🔄 第六步：更新 Hermes</h2>
+
+<div class="card">
+  <h3>检查更新</h3>
+  <div class="cmd">hermes update</div>
+</div>
+
+<div class="card">
+  <h3>升级后注意</h3>
+  <p>升级 Hermes 后，建议重启三个 Agent：</p>
+  <div class="cmd">
+pkill -f "hermes -p commander chat"
+pkill -f "hermes -p researcher chat"
+pkill -f "hermes -p qa chat"
+bash /home/ubuntu/hermes-daemon.sh
   </div>
 </div>
 
-<div class="footer">
-  Hermes Agent 新手教程 · 腾讯云 CentOS · 2026-07-21<br>
-  基于 <a href="https://hermes-agent.nousresearch.com/">hermes-agent v2.1</a> 官方文档
-</div>
+<h2 id="summary">📊 一图总结</h2>
+
+<div class="arch-diagram"><span class="comment"># 腾讯云服务器 —— Hermes 多 Agent 系统
+
+你的电脑/iPad
+      │
+      │ 飞书消息 / SSH 命令
+      ▼
+┌─────────────────────────────────────────┐
+│  腾讯云服务器 (10.8.0.9)                 │
+│                                         │
+│  ┌─────────────────────────────────┐   │
+│  │  Hermès Agent 系统              │   │
+│  │                                 │   │
+│  │  🧙 Commander  ──── 飞书 Bot    │   │
+│  │   │                            │   │
+│  │   ├──▶ 🔍 Researcher          │   │
+│  │   │      (共享文件队列)          │   │
+│  │   │                            │   │
+│  │   └──▶ ✅ QA                   │   │
+│  │         (共享文件队列)          │   │
+│  │                                 │   │
+│  │  守护进程：hermes-daemon.sh    │   │
+│  │  自动重启：cron */5 * * * *     │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  日志目录: ~/.hermes/logs/             │
+│  共享目录: ~/.hermes/shared/           │
+└─────────────────────────────────────────┘</div>
+
+<footer>
+  <p>🐧 腾讯云 Hermes Agent 多 Agent 系统 · 搭建于 2026-07-23</p>
+  <p>有问题？SSH 登录服务器，看 <code>~/.hermes/logs/</code> 下的日志</p>
+</footer>
 
 </div>
 </body>
