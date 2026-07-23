@@ -588,8 +588,63 @@ bash /home/ubuntu/hermes-daemon.sh
 │  共享目录: ~/.hermes/shared/           │
 └─────────────────────────────────────────┘</div>
 
+<h2 id="collab">🤝 三 Agent 协作实战（已验证）</h2>
+
+<div class="card">
+  <h3>✅ 协作链路已跑通（2026-07-23）</h3>
+  <p>研究主题：<strong>AI 辅助国际升学中国市场竞品分析</strong></p>
+  <table>
+    <tr><th>步骤</th><th>Agent</th><th>输出</th><th>状态</th></tr>
+    <tr><td>1. 任务分发</td><td>Commander</td><td>tasks/research-001.txt</td><td>✅</td></tr>
+    <tr><td>2. 研究分析</td><td>Researcher</td><td>results/research-001.txt</td><td>✅</td></tr>
+    <tr><td>3. 质量审核</td><td>QA</td><td>results/qa-001.txt（评级 D）</td><td>✅</td></tr>
+    <tr><td>4. 汇总结论</td><td>Commander</td><td>飞书回复用户</td><td>✅</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>🔧 自动触发方案（核心突破）</h3>
+  <p>Heremes Agent 是对话式，不会自动扫描目录。解决方案：</p>
+  <div class="cmd">
+<span class="comment"># 1. key 存到独立文件（600 权限）</span>
+echo 'MINIMAX_CN_API_KEY=***' > ~/.hermes/key.env
+chmod 600 ~/.hermes/key.env
+
+<span class="comment"># 2. 通用触发脚本 hermes-auto-task.sh</span>
+cat > /home/ubuntu/hermes-auto-task.sh << 'SCRIPT'
+#!/bin/bash
+source ~/.hermes/key.env
+AGENT="$1"; PROMPT="$2"; LOG="$3"
+timeout 120 hermes -p "$AGENT" -z "$PROMPT" >> "$LOG" 2>&1
+SCRIPT
+chmod +x /home/ubuntu/hermes-auto-task.sh
+
+<span class="comment"># 3. 调用示例：触发 Researcher</span>
+MINIMAX_CN_API_KEY=*** bash /home/ubuntu/hermes-auto-task.sh researcher \
+  "读取 ~/.hermes/shared/tasks/research-001.txt，分析并输出报告。" \
+  ~/.hermes/shared/results/research-001.txt
+  </div>
+</div>
+
+<div class="card">
+  <h3>⚠ known limitation</h3>
+  <p>profile 的 config.yaml 里 api_key 在 <code>-z/--oneshot</code> 模式下不生效，必须通过环境变量传递。所以 key 单独存 <code>~/.hermes/key.env</code>，每次调用前 source 加载。</p>
+</div>
+
+<div class="card">
+  <h3>🗂️ 共享目录结构</h3>
+  <div class="cmd">
+~/.hermes/shared/
+├── tasks/          ← Commander 分发的任务（Pending → Done）
+├── results/        ← Researcher 产出 + QA 审核报告
+├── notes/          ← Agent 笔记
+└── alerts/         ← QA 发现严重问题时写这里
+  </div>
+</div>
+
 <footer>
   <p>🐧 腾讯云 Hermes Agent 多 Agent 系统 · 搭建于 2026-07-23</p>
+  <p>协作验证：2026-07-23 · 自动触发方案已跑通</p>
   <p>有问题？SSH 登录服务器，看 <code>~/.hermes/logs/</code> 下的日志</p>
 </footer>
 
